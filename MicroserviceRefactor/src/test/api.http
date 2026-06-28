@@ -1,0 +1,27 @@
+### 测试编译
+# @timeout 900000
+POST http://localhost:8080/build/compile
+Content-Type: application/json
+
+{
+  "localProjectPath": "D:/Workspace/Java/mall-1.0.3",
+  "timeoutSeconds": 900
+}
+
+### 替换测试
+POST http://localhost:8080/code-patch/apply
+Content-Type: application/json
+
+{
+  "projectPath": "D:\\Workspace\\Java\\your-project",
+  "type": "METHOD_FRAGMENT",
+  "code": "@ApiOperation(\"按page获取管理员名单\")\r\n@GetMapping(\"/admins\")\r\npublic ResponseEntity<ResultVO> getAdminListByPage(@RequestParam(\"page\") Long page) {\r\n    IPage<Admin> userListByPage = adminService.getAdminListByPage(page);\r\n    if (userListByPage.getRecords().isEmpty()) {\r\n        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ResultVO.errorMsg(\"数据为空\"));\r\n    }\r\n    return ResponseEntity.ok(ResultVO.ok(userListByPage));\r\n}",
+  "targetFiles": [
+    "D:\\Workspace\\Java\\your-project\\src\\main\\java\\com\\example\\controller\\AddrController.java"
+  ],
+  "options": {
+    "dryRun": false,
+    "backupOriginalFile": false,
+    "compileAfterApply": false
+  }
+}
